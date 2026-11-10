@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+client_secrets.json
+token.json
+*.pem
+*.key
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+env/
+venv/
+ENV/
+
+# Output artifacts & rendered media
+output/
+
+# Temporary scratch media
+test_audio.mp3
+test_audio.srt
+
+# Explicitly ensure state database, daily summary, & audio assets are tracked
+!data/state.db
+!data/daily_covered_summary.md
+!src/media_engine/assets/bg_music.mp3

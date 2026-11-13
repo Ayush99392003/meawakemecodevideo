@@ -1,0 +1,33 @@
+sources:
+  - name: "Hacker News AI"
+    type: "rss"
+    url: "https://hnrss.org/newest?q=AI+OR+LLM"
+    enabled: true
+  - name: "ArXiv AI Recent"
+    type: "rss"
+    url: "https://rss.arxiv.org/rss/cs.AI"
+    enabled: true
+  - name: "TechCrunch AI"
+    type: "rss"
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    enabled: true
+  - name: "VentureBeat AI"
+    type: "rss"
+    url: "https://venturebeat.com/category/ai/feed/"
+    enabled: true
+  - name: "MIT Technology Review AI"
+    type: "rss"
+    url: "https://www.technologyreview.com/feed/"
+    enabled: true
+
+keywords:
+  - "LLM"
+  - "agent"
+  - "deep learning"
+  - "transformer"
+  - "benchmark"
+  - "open source"
+  - "multimodal"
+  - "reasoning"
+  - "neural"
+  - "robotics"

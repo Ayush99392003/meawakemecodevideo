@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+  <title>{{ slide.heading }}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      width: 1080px;
+      height: 1920px;
+      background-color: #090D16;
+      background-image: 
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.10) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Safe Area (Clear of Shorts top UI) */
+    .header-bar {
+      position: absolute;
+      top: 140px;
+      left: 80px;
+      right: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 24px;
+    }
+
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #38BDF8;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-tag::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background-color: #38BDF8;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #38BDF8;
+    }
+
+    .progress-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 24px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #94A3B8;
+    }
+
+    .progress-pill span {
+      color: #F8FAFC;
+    }
+
+    /* Safe Content Area for 9:16 Shorts (250px top, 420px bottom clear) */
+    .safe-zone {
+      position: absolute;
+      top: 270px;
+      bottom: 420px;
+      left: 80px;
+      right: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Bottom Progress Bar */
+    .bottom-progress-bar {
+      position: absolute;
+      bottom: 380px;
+      left: 80px;
+      right: 80px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: {{ (slide.slide_number / total_slides * 100) | round }}%;
+      background: linear-gradient(90deg, #38BDF8, #F59E0B);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div class="brand-tag">AI DISPATCH</div>
+    <div class="progress-pill">PART <span>{{ slide.slide_number }}</span>/{{ total_slides }}</div>
+  </div>
+
+  <div class="safe-zone">
+    {% include 'partials/' + slide.layout_type + '.html' %}
+  </div>
+
+  <div class="bottom-progress-bar">
+    <div class="progress-fill"></div>
+  </div>
+</body>
+</html>

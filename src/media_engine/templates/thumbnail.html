@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, height=720, initial-scale=1.0">
+  <title>Thumbnail</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&family=JetBrains+Mono:wght@800&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: #050811;
+    }
+
+    .bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.65) contrast(1.25);
+    }
+
+    .overlay-gradient {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(9, 13, 22, 0.95) 0%, rgba(9, 13, 22, 0.4) 60%, rgba(56, 189, 248, 0.2) 100%);
+    }
+
+    .badge {
+      position: absolute;
+      top: 60px;
+      left: 70px;
+      background: #F59E0B;
+      color: #090D16;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 800;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+    }
+
+    .content-box {
+      position: absolute;
+      bottom: 70px;
+      left: 70px;
+      right: 120px;
+    }
+
+    .headline {
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.4);
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .headline .highlight {
+      color: #38BDF8;
+      text-shadow: 0 0 35px rgba(56, 189, 248, 0.8);
+    }
+
+    .sub-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      color: #94A3B8;
+      border-left: 4px solid #38BDF8;
+      padding-left: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  {% if bg_image_path %}
+    <img src="{{ bg_image_path }}" class="bg-image" alt="Background" />
+  {% else %}
+    <div class="bg-image" style="background: linear-gradient(135deg, #090D16 0%, #1E293B 100%);"></div>
+  {% endif %}
+
+  <div class="overlay-gradient"></div>
+
+  <div class="badge">BREAKING INTEL</div>
+
+  <div class="content-box">
+    <h1 class="headline">{{ headline_html | safe }}</h1>
+    <div class="sub-tag">Full Architecture & Benchmark Analysis</div>
+  </div>
+</body>
+</html>

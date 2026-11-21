@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <title>{{ slide.heading }}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      width: 1920px;
+      height: 1080px;
+      background-color: #090D16;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 60px;
+      left: 120px;
+      right: 120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 20px;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #38BDF8;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background-color: #38BDF8;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #38BDF8;
+    }
+
+    .slide-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      color: #94A3B8;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .slide-meta span {
+      color: #F8FAFC;
+      font-weight: 600;
+    }
+
+    .content-area {
+      position: absolute;
+      top: 150px;
+      bottom: 90px;
+      left: 120px;
+      right: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .bottom-bar-fill {
+      height: 100%;
+      width: {{ (slide.slide_number / total_slides * 100) | round }}%;
+      background: linear-gradient(90deg, #38BDF8, #F59E0B);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="brand">AI INTELLIGENCE ARCHIVE</div>
+    <div class="slide-meta">
+      <div>TOPIC <span>DEEP DIVE</span></div>
+      <div>SLIDE <span>{{ slide.slide_number }}</span>/{{ total_slides }}</div>
+    </div>
+  </div>
+
+  <div class="content-area">
+    {% include 'partials/' + slide.layout_type + '.html' %}
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-fill"></div>
+  </div>
+</body>
+</html>

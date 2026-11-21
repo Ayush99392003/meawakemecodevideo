@@ -1,0 +1,54 @@
+<div class="title-hook-layout" style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; height: 100%;">
+  {% if slide.highlight_value %}
+  <div style="
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid #38BDF8;
+    color: #38BDF8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 8px;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+  ">
+    {{ slide.highlight_value }}
+  </div>
+  {% endif %}
+
+  <h1 style="
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #FFFFFF;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  ">
+    {{ slide.heading }}
+  </h1>
+
+  {% if slide.body_points %}
+  <div style="display: flex; flex-direction: column; gap: 20px; width: 100%;">
+    {% for point in slide.body_points %}
+    <div style="
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 24px;
+      border-radius: 12px;
+      font-size: 26px;
+      color: #CBD5E1;
+      font-weight: 500;
+    ">
+      <span style="color: #38BDF8; font-size: 30px;">›</span>
+      <span>{{ point }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

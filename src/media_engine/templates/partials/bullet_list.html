@@ -1,0 +1,47 @@
+<div class="bullet-list-layout" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
+  <h2 style="
+    font-size: 48px;
+    font-weight: 800;
+    color: #F8FAFC;
+    margin-bottom: 36px;
+    border-left: 6px solid #38BDF8;
+    padding-left: 20px;
+    line-height: 1.2;
+  ">
+    {{ slide.heading }}
+  </h2>
+
+  <div style="display: flex; flex-direction: column; gap: 22px;">
+    {% for point in slide.body_points %}
+    <div style="
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 22px 28px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    ">
+      <div style="
+        min-width: 36px;
+        height: 36px;
+        background: #38BDF8;
+        color: #090D16;
+        font-weight: 900;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-top: 2px;
+      ">
+        ✓
+      </div>
+      <div style="font-size: 26px; line-height: 1.4; color: #E2E8F0; font-weight: 600;">
+        {{ point }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

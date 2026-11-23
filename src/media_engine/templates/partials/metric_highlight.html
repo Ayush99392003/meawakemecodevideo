@@ -1,0 +1,48 @@
+<div class="metric-highlight-layout" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%;">
+  <h2 style="
+    font-size: 42px;
+    font-weight: 800;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  ">
+    {{ slide.heading }}
+  </h2>
+
+  {% if slide.highlight_value %}
+  <div style="
+    font-size: 88px;
+    font-weight: 900;
+    color: #F59E0B;
+    line-height: 1;
+    margin-bottom: 30px;
+    text-shadow: 0 0 40px rgba(245, 158, 11, 0.5);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: -2px;
+    background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  ">
+    {{ slide.highlight_value }}
+  </div>
+  {% endif %}
+
+  {% if slide.body_points %}
+  <div style="display: flex; flex-direction: column; gap: 16px; max-width: 900px; width: 100%;">
+    {% for point in slide.body_points %}
+    <div style="
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 28px;
+      border-radius: 12px;
+      font-size: 24px;
+      color: #E2E8F0;
+      font-weight: 500;
+    ">
+      {{ point }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

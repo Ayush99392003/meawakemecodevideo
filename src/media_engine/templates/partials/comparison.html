@@ -1,0 +1,72 @@
+<div class="comparison-layout" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
+  <h2 style="
+    font-size: 44px;
+    font-weight: 800;
+    color: #F8FAFC;
+    margin-bottom: 32px;
+    text-align: center;
+  ">
+    {{ slide.heading }}
+  </h2>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%;">
+    <!-- Left Column (Legacy / Before) -->
+    <div style="
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+    ">
+      <div style="
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 22px;
+        font-weight: 700;
+        color: #F87171;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+        padding-bottom: 10px;
+      ">
+        {{ slide.comparison_left_title or 'PREVIOUS STANDARD' }}
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        {% for pt in (slide.comparison_left_points or ['High computational overhead', 'Scalability bottleneck']) %}
+        <div style="display: flex; gap: 10px; font-size: 20px; color: #CBD5E1; line-height: 1.3;">
+          <span style="color: #F87171;">✕</span>
+          <span>{{ pt }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right Column (Breakthrough / After) -->
+    <div style="
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+    ">
+      <div style="
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 22px;
+        font-weight: 700;
+        color: #38BDF8;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+        padding-bottom: 10px;
+      ">
+        {{ slide.comparison_right_title or 'NEW ARCHITECTURE' }}
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        {% for pt in (slide.comparison_right_points or ['Instant zero-shot reasoning', 'Sublinear inference complexity']) %}
+        <div style="display: flex; gap: 10px; font-size: 20px; color: #FFFFFF; font-weight: 600; line-height: 1.3;">
+          <span style="color: #38BDF8;">✓</span>
+          <span>{{ pt }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
